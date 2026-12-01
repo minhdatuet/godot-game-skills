@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot Gameplay Systems"
+  short_description: "Playable loops, scenes, input, physics, and feel"
+  default_prompt: "Use $godot-gameplay-systems to design and implement the core loop, controls, camera, physics, and game feel for this Godot game."

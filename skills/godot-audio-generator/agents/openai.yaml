@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot Audio Generator"
+  short_description: "ElevenLabs audio wired into Godot"
+  default_prompt: "Use $godot-audio-generator to generate SFX, music, ambience, and voice and wire them into this Godot game."

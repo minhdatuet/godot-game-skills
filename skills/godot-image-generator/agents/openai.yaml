@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot Image Generator"
+  short_description: "Gemini 2D assets for Godot games"
+  default_prompt: "Use $godot-image-generator to create concepts, textures, skies, icons, and GUI art for this Godot game."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot 3D Generator"
+  short_description: "Tripo 3D assets prepared for Godot"
+  default_prompt: "Use $godot-3d-generator to generate, rig, animate, and import game-ready 3D assets into this Godot project."

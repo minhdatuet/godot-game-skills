@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot AAA VFX Builder"
+  short_description: "Studio-grade combat and ability VFX in Godot"
+  default_prompt: "Use $godot-aaa-vfx-builder to author layered, depth-softened VFX with anticipation, impact, and aftermath for this Godot game."

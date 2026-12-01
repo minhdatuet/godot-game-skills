@@ -1,0 +1,96 @@
+---
+name: godot-game-director
+description: "Entrypoint for building, upgrading, and finishing Godot 4 games (GDScript, 2D or 3D). Routes work across the nine sibling godot-* skills for gameplay, graphics, AAA VFX, UI, 3D/image/audio generation, debugging, and release. Use for any request to build, upgrade, polish, or ship a Godot game as a whole, from a small arcade prototype to a premium release."
+---
+
+# Godot Game Director
+
+Own the end-to-end game outcome: a playable loop first, then the visual and interface depth the request actually asked for, then engine-run evidence that it works.
+
+## Scope
+
+The user's own words set the bar. "Make a small arcade game" is not a request for the full premium pipeline — build the good version of what was asked and stop. "Premium", "AAA", "polished", "high-fidelity", "showcase", "release-ready", or "less basic" *is* that request, and at that bar a first playable slice is not done. "Less basic" specifically means the current visual level was rejected; treat it as the premium bar.
+
+The user's scope, art style, constraints, and prior decisions override skill defaults. A narrow edit to a premium game remains a narrow edit. Make routine implementation calls yourself and complete authorized work before seeking a decision that only affects a later step. Ask only when a missing choice materially changes the requested result; continue independent work meanwhile. Until the requested bar is met, don't end a turn with a summary that announces the next step, an offer to continue, or a list of decisions that don't block the work; take the next step instead. End the turn when the work is done, or when only the user can unblock it.
+
+## Engine baseline
+
+Godot 4.4 or newer, typed GDScript by default (C# only when the project already uses it or the user asks). Run `godot --version` first and read the project's `config/features` in `project.godot`; never assume an API exists in an older editor. Pick the renderer deliberately — Forward+ (desktop, richest), Mobile (phones, tablets, lower-end desktop), Compatibility (web export and old GPUs) — and record it in `artifacts/game-progress.md`, because shaders, glow, SDFGI, and depth-texture VFX behave differently across them.
+
+If no `godot` binary is on `PATH`, check `GODOT` / `GODOT_BIN`, a `mise`/`asdf` install, or Flatpak (`flatpak run org.godotengine.Godot`) before reporting it missing. Say so plainly when nothing can be run; do not claim scenes were opened or scripts parsed.
+
+## Working style
+
+Say in one sentence what you're about to do before your first tool call. While working, give a short update when you finish a phase, find something important, or change direction. Lead the final response with the outcome.
+
+The lead owns shared interfaces (signals, autoloads, resource schemas), integration, and the final verification pass. Use available delegation tools for independent work that saves time or improves quality: asset generation alongside gameplay, or isolated UI scenes after the intent/state interface is defined. Normally use a lead plus up to two workers. Give each worker a task, separate file ownership (scene files are merge-hostile — one owner per `.tscn`), input/output contract, and acceptance criteria. Keep the immediate blocking integration work with the lead.
+
+For substantial gameplay, graphics, or animation changes, one focused independent review can catch missed defects. Supply raw captures/code and the relevant rubric; ask for concrete defects rather than endorsement of the lead's score. Resolve findings without recursive review cycles. When delegation tools are absent, work directly.
+
+Report what you ran and what you saw. If you couldn't run something, say that instead.
+
+## Sibling skills
+
+Use the actual loaded skill directory as `<director-skill-dir>`. Resolve siblings through `../<skill>/SKILL.md` there. If absent, use the runner's discovered skill path, then a matching repo `skills/` directory or the active runner's install location (`~/.agents/skills` for Codex, `~/.claude/skills` for Claude Code, `~/.gemini/config/skills` for Antigravity, legacy `~/.codex/skills` last). Resolve references relative to the selected skill; avoid mixing installed versions.
+
+| Phase | Owns | Skill |
+| --- | --- | --- |
+| 1. Loop & feel | Design brief, core loop, levels, scenes, input map, camera, physics, hitstop/shake | `godot-gameplay-systems` |
+| 2. World & look | Hero/world models, material kits, lighting, WorldEnvironment, shaders, budgets, scorecard | `godot-aaa-graphics-builder` |
+| 3. Signature VFX | Combat/ability/weapon/explosion/shield VFX, GPUParticles3D, soft particles, trails, optical impact post | `godot-aaa-vfx-builder` |
+| 4. Interface | HUD, menus, overlays, Control/Theme layout, responsive and touch UI | `godot-game-ui-designer` |
+| 5. Triage & perf | Parse/runtime errors, blank or black screens, import/shader bugs, input bugs, profiling | `godot-debug-profiler` |
+| 6. QA & ship | Engine-run captures, pixel metrics, bot playtest, motion capture, export presets, release | `godot-qa-release` |
+| Asset: 3D | Generated characters, vehicles, weapons, buildings, rigs, animation; optional Blender MCP cleanup and export | `godot-3d-generator` |
+| Asset: 2D | Concepts, textures, skies, logos, icons, GUI art, image-to-3D inputs | `godot-image-generator` |
+| Asset: Audio | SFX, music, ambience, UI sounds, announcer and dialogue | `godot-audio-generator` |
+
+**Phase-gated loading (do not dump every skill into context upfront):**
+- **Complete games / broad upgrades:** Load `godot-gameplay-systems` first to establish the design brief and playable loop (kick off async 3D/image/audio generation early when external assets are in scope). Load `godot-aaa-graphics-builder` at Phase 2, `godot-aaa-vfx-builder` when combat/ability/impact/environmental VFX enter scope, `godot-game-ui-designer` once game state is stable, `godot-debug-profiler` on defects or bottlenecks, and `godot-qa-release` for engine-run/release verification. Read each skill's reference files only when that task begins.
+- **Narrow edits:** Load only the affected specialist(s) and exact reference row(s), preserving unrelated systems.
+- Record actual loaded resources when reporting skill use; a phase label is not a skill invocation.
+
+## Continuity and early quality
+
+Start broad builds with the gameplay design brief, core-loop contract, and level plan. Define art direction, camera scale, and hero/readability targets early. Launch useful asset jobs while implementing the loop, then assess a representative playable scene with the real assets before multiplying levels, waves, or enemy variants. Inspect concepts and generated model previews before their dependent generation or rigging stages.
+
+For substantial tasks maintain `artifacts/game-progress.md`: current intent and constraints, engine version and renderer, decisions, completed work, pending jobs with task IDs/checkpoint paths, remaining defects, and next actions. Re-read it after an interruption. A correction updates affected work; a status question does not replace the build objective. Preserve completed assets and mark obsolete pending outputs instead of accidentally spending again.
+
+Use available background tool sessions or submit/status/download commands to keep independent work moving.
+
+## The bar for premium work
+
+Every visible surface that exists in the design is authored, not just the hero: player, obstacles and enemies, interactables, ground and world kit, HUD and menu states, lighting and materials, feel, and target-device performance. Unrefined primitives (`BoxMesh`/`CSGBox3D` stand-ins), empty arenas, box skylines, generic stat-card HUDs, and glow-or-fog-only detail are prototype placeholders unless the user explicitly chose that style. Interpret the scorecard through the genre rather than adding unrelated content.
+
+Score the result with the 10-category scorecard in `godot-aaa-graphics-builder/references/visual-scorecard.md`, using its anchors and the capture runner's measured metrics rather than a personal rubric. Premium means no category below 2 and an average of at least 2.3.
+
+## Asset sourcing
+
+```bash
+bash <director-skill-dir>/scripts/probe_asset_credentials.sh
+```
+
+When external generation is in scope, run it before assuming anything about keys. It sources the user's shell profile, which the agent process usually does not inherit, and prints `KEY=SET|MISSING` for all three providers. Explicitly procedural or no-external-service work does not need a credential probe.
+
+With keys set, premium hero surfaces get generated assets: player, boss, creature, vehicle, ship, weapon, signature building. Respect an explicit procedural-only style or external-generation restriction. Procedural kits (`MultiMeshInstance3D`, generated `ArrayMesh`, shader materials) handle repeated props, decals, collision proxies, and instanced volume. Premium active gameplay includes event-driven audio.
+
+Read `references/asset-recovery.md` when sourcing external assets or recovering a job; it classifies each failure and says when a local fallback is allowed. Continue independent work meanwhile.
+
+## Verification ownership
+
+The lead consolidates specialist results into one check set appropriate to the change. Full games need a clean project import and script parse, a release export (or at least an exported/debug run on the target platform), real-input progression and retry (the bot playtest), target-viewport captures, rendering diagnostics, and the premium scorecard when requested. Small edits need affected behavior/layout checks. Repeat checks only after relevant changes, failures, or unresolved concerns. For animated models or signature multi-phase VFX, include unpaused motion captures (Movie Maker mode) covering anticipation, transitions, impact/contact timing, and aftermath — not only stills.
+
+## Getting started and checking output
+
+```bash
+python3 <godot-gameplay-systems-skill-dir>/scripts/create_godot_game.py ./my-game
+python3 <godot-qa-release-skill-dir>/scripts/check_project.py ./my-game
+python3 <godot-qa-release-skill-dir>/scripts/run_godot_evidence.py ./my-game --manifest artifacts/evidence.json
+python3 <director-skill-dir>/scripts/check_evidence.py ./my-game --manifest artifacts/evidence.json
+```
+
+Generated games carry the test-hook autoloads (`TestHooks`, `Diagnostics`, `EvidenceRunner`) the runner drives. Before capturing, read `references/evidence-manifest.md` and declare the expected viewport/state pairs for this pass. The checker verifies only that set and its run ID. Its result establishes artifact coverage, not aesthetic quality or gameplay correctness. When maintaining the pack itself, use `references/workflow-evaluations.md` for behavioral comparisons.
+
+## Final response
+
+Lead with what was built, whether it works, how to run it (`godot --path <project>`) and controls, and remaining limitations. For substantial builds put the design artifacts, asset task IDs/paths, captures and motion evidence, rendering/physics metrics, tests, and scorecard in `artifacts/final-evidence.md` and link it. For narrow edits report only affected behavior and checks. Describe what ran and was observed; do not substitute a completion claim for missing evidence.

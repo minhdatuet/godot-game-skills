@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot Game UI Designer"
+  short_description: "HUDs, menus, and touch UI with Control nodes"
+  default_prompt: "Use $godot-game-ui-designer to design responsive HUD, menu, and touch UI for this Godot game."

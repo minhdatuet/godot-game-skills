@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot AAA Graphics Builder"
+  short_description: "Premium Godot visuals, lighting, and materials"
+  default_prompt: "Use $godot-aaa-graphics-builder to upgrade this Godot game from prototype visuals to premium quality and score it with the visual scorecard."

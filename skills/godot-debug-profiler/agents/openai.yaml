@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot Debug Profiler"
+  short_description: "Debug and profile Godot games"
+  default_prompt: "Use $godot-debug-profiler to find the root cause of this Godot defect or measure and fix the performance bottleneck."

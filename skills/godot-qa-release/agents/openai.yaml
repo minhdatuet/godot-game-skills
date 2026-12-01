@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot QA Release"
+  short_description: "Engine-run QA, bot playtests, and exports"
+  default_prompt: "Use $godot-qa-release to verify this Godot game with engine-run captures, a bot playtest, and an export check."
